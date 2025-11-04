@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>GuideGaming — Борьба с отдачей в PUBG (ПК)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Oswald:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#0b0b0b;
+      --panel:#0f0f0f;
+      --accent:#ffcf00; /* желтый */
+      --muted:#9a9a9a;
+      --glass: rgba(255,255,255,0.03);
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0; font-family:Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background:linear-gradient(180deg,#080808 0%, #0b0b0b 100%);
+      color:#eaeaea; -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale;
+      min-height:100vh;
+    }
+    /* large faint background word */
+    .hero-bg{
+      position:fixed; inset:0; pointer-events:none; z-index:0;
+      display:flex; align-items:center; justify-content:center; opacity:0.035; transform:scale(1.4);
+      font-family:Oswald; font-weight:700; font-size:22vw; color:var(--accent); text-transform:uppercase;
+    }
+
+    header{position:sticky; top:0; z-index:20; backdrop-filter:blur(6px); background:linear-gradient(180deg, rgba(0,0,0,0.45), rgba(0,0,0,0.15)); border-bottom:1px solid rgba(255,255,255,0.02)}
+    .container{max-width:1100px; margin:0 auto; padding:20px}
+    .brand{display:flex; gap:18px; align-items:center}
+    .logo{width:44px; height:44px; border-radius:8px; background:linear-gradient(135deg,#111 0%, #1a1a1a 100%); display:flex; align-items:center; justify-content:center; border:2px solid rgba(255,255,255,0.03)}
+    .logo span{font-family:Oswald; color:var(--accent); font-size:20px}
+    nav{display:flex; align-items:center; justify-content:space-between}
+    .nav-links{display:flex; gap:14px; align-items:center}
+    .nav-links a{color:var(--muted); text-decoration:none; padding:8px 12px; border-radius:8px; font-weight:600}
+    .nav-links a:hover{color:var(--accent); background:var(--glass)}
+
+    main{position:relative; z-index:10}
+    .hero{
+      padding:56px 0 24px; display:flex; gap:28px; align-items:center
+    }
+    .hero .left{flex:1}
+    h1{font-family:Oswald; font-size:40px; margin:0 0 10px; color:var(--accent); letter-spacing:1px}
+    p.lead{color:var(--muted); margin:0 0 18px}
+    .cta{display:inline-block; background:var(--accent); color:#0b0b0b; padding:10px 14px; border-radius:10px; font-weight:700; text-decoration:none}
+
+    .grid{display:grid; grid-template-columns: 1fr 340px; gap:24px}
+    .card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01)); padding:18px; border-radius:12px; border:1px solid rgba(255,255,255,0.03)}
+    .section{margin-bottom:18px}
+    h2{font-family:Oswald; color:var(--accent); margin:0 0 8px; font-size:20px}
+    ul{margin:8px 0 12px 18px}
+    code{background:#070707;padding:4px 6px;border-radius:6px;color:var(--accent);font-weight:600}
+
+    /* article styling */
+    article .step{margin-bottom:12px}
+    .tip{background:linear-gradient(90deg, rgba(255,207,0,0.06), rgba(255,207,0,0.02)); padding:10px;border-radius:8px;color:#fff;border-left:4px solid rgba(255,207,0,0.18)}
+
+    aside .toc{position:sticky; top:88px}
+    .small{font-size:13px;color:var(--muted)}
+
+    footer{padding:30px 0;text-align:center;color:var(--muted); font-size:14px}
+
+    /* responsive */
+    @media (max-width:900px){
+      .grid{grid-template-columns: 1fr}
+      .hero-bg{display:none}
+      nav{padding:12px 0}
+    }
+  </style>
+</head>
+<body>
+  <div class="hero-bg">GUIDE</div>
+  <header>
+    <div class="container">
+      <nav>
+        <div class="brand">
+          <div class="logo"><span>GG</span></div>
+          <div>
+            <div style="font-weight:700; font-family:Oswald; font-size:18px; color:var(--accent)">GuideGaming</div>
+            <div class="small">Официальный гайд по контролю отдачи — PUBG (PC)</div>
+          </div>
+        </div>
+        <div class="nav-links">
+          <a href="#intro">Введение</a>
+          <a href="#control">Контролинг</a>
+          <a href="#settings">Настройка</a>
+          <a href="#guns">Советы по ганам</a>
+          <a href="#mouse">Настройка мыши</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="left">
+        <h1>Как бороться с отдачей в PUBG (ПК)</h1>
+        <p class="lead">Практический, понятный и эффективный гайд от GuideGaming — от основ до тонких настроек мыши и прицелов. Подойдёт как новичку, так и опытному игроку.</p>
+        <a class="cta" href="#control">Начать гайд</a>
+      </div>
+      <div style="width:320px" class="card">
+        <h2>Быстрые советы</h2>
+        <ul>
+          <li>Снизь чувствительность мыши в игре: шаги по 0.1 — тестируй.</li>
+          <li>Используй прицелы в зависимости от дистанции — коллиматор для ближнего.</li>
+          <li>Тренируйся в тренировочном лобби 15–30 минут в день.</li>
+        </ul>
+        <div class="small">Автор: GuideGaming · Последнее обновление: <strong>2025</strong></div>
+      </div>
+    </section>
+
+    <div class="grid">
+      <article>
+        <section id="intro" class="card section">
+          <h2>Введение</h2>
+          <div class="step">
+            <p>Отдача (recoil) — это смещение прицела при каждом выстреле из-за отдачи оружия. Контроль отдачи — комбинация техники, правильных настроек и тренировки. В этом гайде мы разберём понятные шаги для уменьшения и компенсации отдачи.</p>
+          </div>
+          <div class="step">
+            <p class="small">Примечание: любые автоматизации, макросы или внешние устройства могут привести к бану в онлайне. Этот гайд фокусируется на легитимных методах: настройки, тренировка, техника игры.</p>
+          </div>
+        </section>
+
+        <section id="control" class="card section">
+          <h2>Контролинг</h2>
+          <div class="step">
+            <p>Контролинг — это умение удерживать прицел на цели во время стрельбы. Основные элементы контроля:</p>
+            <ul>
+              <li><strong>Тяни вниз</strong> — короткие и плавные движения мышью вниз при автоматической стрелбе.</li>
+              <li><strong>Стабильная позиция</strong> — стой и присядь в зависимости от дистанции (присяд уменьшает отдачу).</li>
+              <li><strong>Запланированное огневое окно</strong> — стреляй короткими очередями, чтобы отдача не ушла слишком высоко.</li>
+            </ul>
+          </div>
+          <div class="tip">Практикуйся в режиме тренировки: выбери стену и пытайся удерживать прицел в одной точке 10 секунд подряд.</div>
+        </section>
+
+        <section id="settings" class="card section">
+          <h2>Настройка (игра и комфорт)</h2>
+          <div class="step">
+            <ul>
+              <li><strong>DPI мыши:</strong> 400–1600 — большинство игроков предпочитает 400–800 для точного контроля.</li>
+              <li><strong>Чувствительность в игре:</strong> начни с 30–40% и подстраивай по ощущениям.</li>
+              <li><strong>Прицел (ADS):</strong> оставь немного ниже чем обычная сенса для стрельбы/прицеливания.</li>
+              <li><strong>Подстрой профили:</strong> если мышь поддерживает профили — создайте отдельный профиль для PUBG.</li>
+            </ul>
+          </div>
+          <div class="step">
+            <h3 style="margin:6px 0 8px; font-size:16px">Совет по тестированию</h3>
+            <p>Используй <code>training mode</code> для тестов: меняй одну настройку за раз и записывай результат (стрелял 20 очередей — среднее попадание в цель).</p>
+          </div>
+        </section>
+
+        <section id="guns" class="card section">
+          <h2>Советы по ганам</h2>
+          <div class="step">
+            <h3 style="margin:4px 0">AR (Beryl, M416, AKM)</h3>
+            <ul>
+              <li><strong>M416:</strong> самый предсказуемый AR — короткие очереди 3–6 пуль; использовать компенсатор при необходимости.</li>
+              <li><strong>Beryl:</strong> чуть более сильная отдача — предпочтительнее контролировать короткими очередями и по возможности присяд.</li>
+              <li><strong>AKM:</strong> высокое повреждение, сильная отдача — лучше стрелять одиночными или очень короткими очередями на дальних дистанциях.</li>
+            </ul>
+          </div>
+          <div class="step">
+            <h3 style="margin:4px 0">Снайперки и DMR</h3>
+            <ul>
+              <li>Используй одиночные выстрелы и следи за отдачей камеры — для DMR подбирай более стабильные прицелы и компенсаторы.</li>
+            </ul>
+          </div>
+        </section>
+
+        <section id="mouse" class="card section">
+          <h2>Настройка мыши</h2>
+          <div class="step">
+            <p>Мышь — ключевой элемент. Несколько правил:</p>
+            <ul>
+              <li><strong>Поставь высокий polling rate:</strong> 500–1000 Hz — меньше задержек.</li>
+              <li><strong>Разрешение DPI:</strong> 400 или 800 как стартовая точка.</li>
+              <li><strong>Материалы и поведение:</strong> привыкни к одной мышке — часто смена ухудшает контроль.</li>
+            </ul>
+          </div>
+          <div class="step">
+            <h3 style="margin:6px 0 8px; font-size:16px">Пример профильных настроек</h3>
+            <pre style="background:#070707;padding:12px;border-radius:8px;overflow:auto;color:var(--muted)">
+DPI: 800
+Polling rate: 1000 Hz
+In-game Sensitivity: 35%
+ADS Sensitivity: 28%
+Mouse accel: OFF
+            </pre>
+          </div>
+        </section>
+
+        <section class="card section">
+          <h2>Практика и рутине</h2>
+          <p>Ежедневно трать 15–30 минут на тренировку контроля отдачи. Ставь цели: удержать прицел в зоне 10x10 пикселей на экране в течение 10 секунд, затем увеличивай сложность.</p>
+        </section>
+
+      </article>
+
+      <aside>
+        <div class="card toc">
+          <h2>Навигация</h2>
+          <ul>
+            <li><a href="#intro">Введение</a></li>
+            <li><a href="#control">Контролинг</a></li>
+            <li><a href="#settings">Настройка</a></li>
+            <li><a href="#guns">Советы по ганам</a></li>
+            <li><a href="#mouse">Настройка мыши</a></li>
+          </ul>
+          <div style="margin-top:12px" class="small">Советы проверены опытными игроками. Используй на свой страх и риск — тренируйся и не применяй запрещённые методы в онлайне.</div>
+        </div>
+
+        <div class="card" style="margin-top:14px">
+          <h2>Шорткаты</h2>
+          <ul>
+            <li><strong>F1</strong> — включить/выключить подсказки</li>
+            <li><strong>F</strong> — взаимодействие</li>
+          </ul>
+        </div>
+
+      </aside>
+    </div>
+
+    <footer>
+      <div class="small">© GuideGaming · Этот сайт создан как учебный проект. Не является официальным сайтом PUBG.</div>
+    </footer>
+  </main>
+
+  <script>
+    // Простая логика: плавная прокрутка и подсказки
+    document.querySelectorAll('a[href^="#"]').forEach(a=>{
+      a.addEventListener('click', e=>{
+        e.preventDefault();
+        let id = a.getAttribute('href').slice(1);
+        let el = document.getElementById(id);
+        if(el) el.scrollIntoView({behavior:'smooth', block:'start'});
+      })
+    });
+
+    // F1 toggle подсказок (пример)
+    let hintsOn = true;
+    function toggleHints(){
+      hintsOn = !hintsOn;
+      document.querySelectorAll('.tip').forEach(t=> t.style.display = hintsOn ? 'block' : 'none');
+    }
+    window.addEventListener('keydown', e=>{
+      if(e.key === 'F1'){
+        e.preventDefault(); toggleHints();
+      }
+    });
+  </script>
+</body>
+</html>
